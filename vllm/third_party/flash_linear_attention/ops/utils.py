@@ -121,6 +121,9 @@ def input_guard(fn: Callable[..., torch.Tensor]) -> Callable[..., torch.Tensor]:
 def get_available_device() -> str:
     try:
         return triton.runtime.driver.active.get_current_target().backend
+    except SystemError:
+        # npu-systemerror: on A5 get_arch() returns NULL before NPU init.
+        return "npu"
     except (RuntimeError, AttributeError):
         return "cpu"
 
