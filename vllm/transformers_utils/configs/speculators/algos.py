@@ -182,6 +182,9 @@ def update_dspark(config_dict: dict, pre_trained_config: dict) -> None:
     supported_architectures = {
         "Qwen3DSparkModel",
         "Qwen3OmniDSparkModel",
+        # GLM MLA draft (Glm5DSparkForCausalLM) is registered by vllm-ascend; the
+        # generic DSpark converter must not rewrite it to the Qwen3 (GQA) layout.
+        "Glm5DSparkForCausalLM",
     }
     selected_architectures = [
         architecture
